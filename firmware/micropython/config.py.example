@@ -1,0 +1,15 @@
+# Copy to config.py and fill in local values. Do not commit config.py.
+
+WIFI_SSID = "YOUR_WIFI_SSID"
+WIFI_PASSWORD = "YOUR_WIFI_PASSWORD"
+
+# Example: http://192.168.1.20:8000/api/telemetry
+TELEMETRY_URL = "http://192.168.1.20:8000/api/telemetry"
+
+DEVICE_ID = "bk-indoor-01"
+DEVICE_LOCATION = "indoor"  # indoor or outdoor
+DEVICE_ROOM = "living-room"
+
+SLEEP_SECONDS = 300
+WIFI_TIMEOUT_S = 15
+PMS_WARMUP_S = 8

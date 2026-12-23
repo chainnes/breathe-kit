@@ -1,0 +1,18 @@
+#pragma once
+
+// Copy this file to config.h and fill in local values.
+// Do not commit config.h.
+
+#define WIFI_SSID "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+
+// Example: http://192.168.1.20:8000/api/telemetry
+#define TELEMETRY_URL "http://192.168.1.20:8000/api/telemetry"
+
+#define DEVICE_ID "bk-indoor-01"
+#define DEVICE_LOCATION "indoor"  // indoor or outdoor
+#define DEVICE_ROOM "living-room"
+
+#define SLEEP_SECONDS 300
+#define WIFI_TIMEOUT_MS 15000
+#define PMS_WARMUP_MS 8000

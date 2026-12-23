@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Local data
+data/*.db
+data/*.db-journal
+data/*.sqlite
+*.log
+
+# Firmware secrets
+firmware/**/config.h
+firmware/**/config.py
+!firmware/**/config.h.example
+!firmware/**/config.py.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Node (optional tooling only)
+node_modules/
