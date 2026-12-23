@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Breathe Kit — Community air dashboard</title>
+    <meta
+      name="description"
+      content="Open-architecture air-quality dashboard for Breathe Kit. Demo uses labeled synthetic sensor telemetry."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to readings</a>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">Open sensor kit</p>
+          <h1>Breathe Kit</h1>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <p id="data-badge" class="badge">Loading telemetry…</p>
+        <button id="theme-toggle" class="ghost-btn" type="button" aria-pressed="false">
+          Dark mode
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero card">
+        <div>
+          <p class="eyebrow">Now</p>
+          <h2 id="hero-title">Checking indoor air</h2>
+          <p id="hero-copy" class="lede">
+            Live and simulated room readings, AQI, ventilation advice, and kit setup in one place.
+          </p>
+        </div>
+        <div class="aqi-orb" id="aqi-orb" data-slug="good">
+          <span class="aqi-label">AQI</span>
+          <strong id="aqi-value">—</strong>
+          <span id="aqi-category">Waiting</span>
+        </div>
+      </section>
+
+      <section class="grid two" aria-label="Current readings">
+        <article class="card" id="indoor-card">
+          <header class="card-head">
+            <h2>Room</h2>
+            <span class="pill" id="indoor-status">Indoor</span>
+          </header>
+          <dl class="metrics" id="indoor-metrics"></dl>
+        </article>
+        <article class="card" id="outdoor-card">
+          <header class="card-head">
+            <h2>Outdoor</h2>
+            <span class="pill" id="outdoor-status">Porch</span>
+          </header>
+          <dl class="metrics" id="outdoor-metrics"></dl>
+        </article>
+      </section>
+
+      <section class="grid two">
+        <article class="card">
+          <header class="card-head">
+            <h2>AQI trend</h2>
+            <span class="muted" id="trend-caption">Indoor, last 12 hours</span>
+          </header>
+          <canvas id="trend-chart" width="640" height="240" role="img" aria-label="Indoor AQI trend chart"></canvas>
+        </article>
+        <article class="card">
+          <header class="card-head">
+            <h2>Ventilation and filters</h2>
+          </header>
+          <div id="advice-stack" class="stack"></div>
+        </article>
+      </section>
+
+      <section class="grid two">
+        <article class="card">
+          <header class="card-head">
+            <h2>Alerts</h2>
+            <span class="muted">Threshold events from the latest samples</span>
+          </header>
+          <ul id="alert-list" class="alert-list"></ul>
+        </article>
+        <article class="card">
+          <header class="card-head">
+            <h2>Air-quality advisor</h2>
+            <span class="muted" id="advisor-source">Offline fallback</span>
+          </header>
+          <p id="advisor-headline" class="advisor-headline">Preparing guidance…</p>
+          <p id="advisor-body"></p>
+          <p class="next-step"><strong>Next step:</strong> <span id="advisor-next">—</span></p>
+        </article>
+      </section>
+
+      <section class="card" id="setup">
+        <header class="card-head">
+          <h2>Kit setup guide</h2>
+        </header>
+        <ol class="setup-steps">
+          <li>
+            <strong>Assemble the node.</strong>
+            Wire a PMS5003 to UART, and an SCD40 plus BME280 to I2C on an ESP32. Power the particle sensor from 5 V and share ground.
+          </li>
+          <li>
+            <strong>Flash firmware.</strong>
+            Use the Arduino sketch or MicroPython starter in <code>firmware/</code>. Copy the example config, add Wi-Fi, and point telemetry at this API.
+          </li>
+          <li>
+            <strong>Place the kit.</strong>
+            Keep the indoor node away from the stove and at breathing height. Put the outdoor node in shade with free airflow.
+          </li>
+          <li>
+            <strong>Watch the first hour.</strong>
+            Confirm PM, CO2, temperature, and humidity update. This demo is already filled with labeled synthetic telemetry so you can explore without hardware.
+          </li>
+        </ol>
+        <div class="setup-actions">
+          <button id="refresh-btn" class="primary-btn" type="button">Refresh readings</button>
+          <button id="simulate-btn" class="ghost-btn" type="button">Push a synthetic sample</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Breathe Kit MVP. Sample data is synthetic and labeled as such. Not a medical device.
+        Readings support home and community awareness, not diagnosis.
+      </p>
+    </footer>
+
+    <script src="js/aqi.js"></script>
+    <script src="js/synthetic.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
