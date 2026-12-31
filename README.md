@@ -174,3 +174,60 @@ Do not commit real credentials.
 ## Project status
 
 This is an MVP for demonstration, teaching, and kit bring-up. Community deployments should add calibration, enclosure weatherproofing, authenticated ingestion, and local sensor QA before relying on the numbers for health decisions.
+
+---
+
+## Portfolio summary
+
+**Breathe Kit** is listed on [charlenecordero.com/portfolio](https://charlenecordero.com/portfolio) under **Robotics & IoT**.
+
+A low-cost IoT air-quality and environmental sensor kit.
+
+- **Portfolio status:** Concept
+- **Live demo:** None published yet
+- **Portfolio tags:** IoT, Air quality, Sensors
+- **Note:** The portfolio lists this project as a concept. Any code in this repository is an early prototype or related groundwork, not a finished product.
+
+## Tech stack
+
+- IoT
+- Air quality
+- Sensors
+
+## Usage
+
+1. Start the API and dashboard with synthetic history.
+2. Review AQI, alerts, and advice.
+
+## Project structure
+
+Top-level files and folders:
+
+```
+.env.example
+.gitignore
+LICENSE
+README.md
+backend/
+dashboard/
+data/
+firmware/
+pyproject.toml
+requirements.txt
+scripts/
+simulator/
+tests/
+```
+
+## Roadmap
+
+- Build and test the physical kit
+- Public demo deployment
+
+## License
+
+No license file is included yet. Until one is added, all rights are reserved by the author. Ask before reusing the code or content.
+
+## Author
+
+Charlene Cordero — [charlenecordero.com](https://charlenecordero.com) · [Portfolio](https://charlenecordero.com/portfolio) · GitHub [@chainnes](https://github.com/chainnes)
